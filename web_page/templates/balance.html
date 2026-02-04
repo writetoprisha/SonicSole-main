@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SonicSole | Balancing Activity</title>
+  <style>
+    :root {
+      --primary: #8a0000;
+      --primary-dark: #210000;
+      --accent: #ffdada;
+      --text: #2b2b2b;
+      --light: #fff;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: var(--accent);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    header {
+      text-align: center;
+      margin-top: 60px;
+      animation: fadeIn 1.5s ease;
+    }
+
+    header h1 {
+      font-size: 3em;
+      color: var(--primary);
+      margin-bottom: 0.2em;
+    }
+
+    header p {
+      font-size: 1.2em;
+      color: #4a4a4a;
+    }
+
+    .card {
+      background-color: var(--light);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      width: 90%;
+      max-width: 600px;
+      margin: 50px auto;
+      text-align: center;
+      animation: slideUp 1s ease;
+    }
+
+    a {
+      text-decoration: none;
+      border-radius: 7px;
+      padding: 4px 4px;
+    }
+
+    button, .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      font-size: 1.1em;
+      color: var(--light);
+      background-color: var(--primary);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 10px;
+      transition: 0.3s;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    button:hover, .btn:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--primary);
+      color: var(--light);
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      font-size: 1.1em;
+      border: 2px solid var(--primary-dark);
+      border-radius: 6px;
+      margin-bottom: 10px;
+      width: 80%;
+      max-width: 300px;
+    }
+
+    label {
+      font-size: 1.1em;
+      color: var(--text);
+    }
+
+    .eye input {
+      margin-right: 8px;
+    }
+
+    #balanceDataLocation {
+      font-size: 2em;
+      font-weight: bold;
+      color: var(--primary-dark);
+      margin: 20px 0;
+    }
+
+    .countdown {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 180px;
+      color: var(--primary);
+      font-weight: bold;
+      z-index: 1000;
+      animation: glow 1s infinite alternate;
+    }
+
+    /* Modal styling */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 100;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.5);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background-color: var(--light);
+      padding: 30px;
+      border-radius: 15px;
+      width: 80%;
+      max-width: 500px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      text-align: left;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .modal-content h2 {
+      color: var(--primary);
+      margin-bottom: 15px;
+    }
+
+    .close {
+      float: right;
+      font-size: 1.5em;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #555;
+      margin-top: auto;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 8px #faaaab, 0 0 15px #faaaab;
+      }
+      to {
+        text-shadow: 0 0 12px #ff6b6b, 0 0 25px #ff6b6b;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>SonicSole</h1>
+    <!-- <p>Your personal balance and stability trainer</p> -->
+  </header>
+
+  <div class="card">
+    <h2>Balancing Activity</h2>
+    <p>Test your balance and observe the effect of vision on stability.</p>
+    <div id="countdown" class="countdown"></div>
+
+    <div class="buttons">
+      <button id="startButton">Start Balancing</button>
+      <button class="btn-outline" onclick="openModal()">Instructions</button>
+    </div>
+
+    <div id="instructionsModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2>Instructions</h2>
+        <p>
+          Predict whether balancing will be easier with your eyes covered or uncovered.  
+          Press <strong>Start Balancing</strong>, close your eyes if you choose to do so, and lift your SonicSole leg off the ground.  
+          Keep balancing as long as possible — the timer stops when the sensors detect contact with the floor. 
+        </p>
+      </div>
+    </div>
+
+    <div id="balanceDataLocation">Data</div>
+
+    <form id="name-form" style="display: none;">
+      <input type="text" name="first_name" id="first_name" placeholder="First Name" required><br>
+      <input type="text" name="last_name" id="last_name" placeholder="Last Name" required><br>
+      <div class="eye">
+        <input type="radio" id="eyesClosed" name="eyes" value="0"><label for="eyesClosed">Eyes Closed</label><br>
+        <input type="radio" id="eyesOpened" name="eyes" value="1"><label for="eyesOpened">Eyes Opened</label><br>
+      </div>
+      <button type="button" onclick="submitForm(event)">Submit</button>
+    </form>
+    <div id="thankYouMessage" style="display: none; font-size: 1.3em; color: var(--primary-dark); margin-top: 15px;">
+      Thank you for submitting!
+    </div>
+    <div style="margin-top: 20px;">
+      <a class="btn-outline" href="/bScoreboard">View Scoreboard</a>
+    </div>
+  </div>
+
+  <footer>
+    <a class="btn-outline" href="#" onclick="stopDataAndNavigate('/')">Home</a>
+    <a class="btn-outline" href="{{ url_for('balance') }}">Reload</a>
+  </footer>
+
+  <script>
+    let formShown = false;
+
+    function fetchData() {
+      fetch("/balancing")
+        .then((response) => response.json())
+        .then((data) => {
+          document.getElementById("balanceDataLocation").innerText = data.data + " seconds";
+          if (data.done && !formShown) {
+            document.getElementById("name-form").style.display = "block";
+            formShown = true;
+          }
+        });
+    }
+
+    window.onload = function () {
+      fetchData();
+      setInterval(fetchData, 100);
+    };
+
+    function openModal() {
+      document.getElementById("instructionsModal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("instructionsModal").style.display = "none";
+    }
+
+    function submitForm(event) {
+      event.preventDefault();
+      const first = document.getElementById("first_name").value.trim();
+      const last = document.getElementById("last_name").value.trim();
+      const eyes = document.querySelector('input[name="eyes"]:checked');
+
+      if (!first || !last || !eyes) {
+        alert("Please fill out all fields and select an eye condition.");
+        return;
+      }
+
+      const form = document.getElementById("name-form");
+      const formData = new FormData(form);
+      fetch("/submitB", { method: "POST", body: formData })
+        .then((response) => {
+          if (response.ok) {
+            form.style.display = "none"; // hide the form
+            document.getElementById("thankYouMessage").style.display = "block"; // show thank you
+          }
+        });
+    }
+
+
+    document.addEventListener("DOMContentLoaded", function () {
+      document.getElementById("name-form").addEventListener("submit", submitForm);
+      document.getElementById("startButton").addEventListener("click", function () {
+        startCountdown();
+        fetch("/button_click", { method: "POST" })
+          .then((response) => response.json())
+          .then((data) => console.log(data.status))
+          .catch((error) => console.error("Error:", error));
+      });
+    });
+
+    function startCountdown() {
+      const countdownElement = document.getElementById("countdown");
+      countdownElement.style.display = "block";
+
+      let countdownValue = 3;
+      countdownElement.innerHTML = countdownValue;
+
+      const countdownInterval = setInterval(() => {
+        countdownValue -= 1;
+        if (countdownValue > 0) {
+          countdownElement.innerHTML = countdownValue;
+        } else if (countdownValue === 0) {
+          countdownElement.innerHTML = "Go!";
+        } else {
+          clearInterval(countdownInterval);
+          countdownElement.style.display = "none";
+        }
+      }, 1000);
+    }
+
+    function stopDataAndNavigate(url) {
+      fetch('/stop_data', { method: 'POST' }).then(() => {
+        window.location.href = url;
+      });
+    }
+  </script>
+</body>
+</html>

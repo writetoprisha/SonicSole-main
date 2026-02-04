@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Device Overview</title>
+  <style>
+    :root {
+      --primary-color: #8a0000;
+      --accent-color: #ffdada;
+      --light-color: #fafafa;
+      --text-dark: #310000;
+      --gray: #666;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: var(--accent-color);
+      color: var(--text-dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 3.3rem;
+      margin: 2rem 0 1rem;
+      color: var(--primary-color);
+      text-align: center;
+    }
+
+    .panels {
+      width: 90%;
+      max-width: 1200px;
+    }
+
+    .panel-container {
+      display: flex;
+      flex-direction: row;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 1.5rem;
+      padding-bottom: 3rem;
+    }
+
+    .panel {
+      flex: 0 0 100%;
+      background: var(--light-color);
+      border-radius: 15px;
+      padding: 2rem;
+      scroll-snap-align: start;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+
+    .panel h3 {
+      font-size: 2rem;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+
+    .panel p {
+      font-size: 1.2rem;
+      color: var(--gray);
+      margin-bottom: 1.2rem;
+    }
+
+    .clickable {
+      color: var(--primary-color);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .clickable:hover { color: var(--text-dark); }
+
+    button, a {
+      font-size: 1.1rem;
+      padding: 0.6rem 1.2rem;
+      margin: 0.5rem;
+      border: 2px solid var(--primary-color);
+      border-radius: 8px;
+      background-color: transparent;
+      color: var(--primary-color);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    button:hover, a:hover {
+      background-color: var(--primary-color);
+      color: white;
+    }
+
+    /* Modals */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 999;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background-color: var(--accent-color);
+      padding: 1.5rem;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 480px;
+      position: relative;
+      text-align: left;
+    }
+
+    .modal-content h2 {
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .modal-content p {
+      font-size: 1.05rem;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+
+    .modal-content img {
+      width: 100%;
+      max-height: 250px;
+      object-fit: contain;
+      margin-top: 1rem;
+      border-radius: 10px;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 16px;
+      font-size: 1.8rem;
+      color: var(--primary-color);
+      cursor: pointer;
+    }
+
+    #data-window1, #data-window2 {
+      background: #fff;
+      padding: 1rem;
+      border-radius: 10px;
+      margin: 1rem auto;
+      width: 80%;
+      max-width: 500px;
+      text-align: center;
+      border: 1px solid #ccc;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      font-size: 1rem;
+    }
+
+    .infodata {
+      font-weight: bold;
+      font-size: 1.1rem;
+      color: var(--primary-color);
+      margin-top: 1rem;
+    }
+  </style>
+
+  <script>
+    function fetchData() {
+      fetch("/color_data")
+        .then(res => res.json())
+        .then(data => {
+          document.getElementById("data-window2").style.backgroundColor = `rgb(${data.R_fore}, ${data.G_fore}, 0)`;
+          document.getElementById("data-window1").style.backgroundColor = `rgb(${data.R_heel}, ${data.G_heel}, 0)`;
+        });
+    }
+
+    window.onload = () => setInterval(fetchData, 200);
+
+    function openModal(id){ document.getElementById(id).style.display = "flex"; }
+    function closeModal(id){ document.getElementById(id).style.display = "none"; }
+
+    function stopDataAndNavigate(url){
+      fetch('/stop_data',{method:'POST'}).then(()=>{window.location.href=url;});
+    }
+  </script>
+</head>
+
+<body>
+  <h1>Introduction & Set Up</h1>
+
+  <div class="panels">
+    <div class="panel-container">
+      <div class="panel">
+        <h3>Welcome</h3>
+        <p>The SonicSole integrates pressure sensors, an IMU (inertial measurement unit), and a microcontroller, enabling various activities. Its modular design allows for quick setup and efficient data collection. In industry applications, data from pressure sensors and IMUs can be used for gait analysis, balance assessment, rehabilitation monitoring, and performance optimization in sports and healthcare settings.</p>
+      </div>
+
+      <div class="panel">
+        <h3>Assembly Instructions</h3>
+        <p>
+          1️⃣ Plug the white ribbon cable into the <span class="clickable" onclick="openModal('logicImageModal')">logic unit</span>.<br>
+          2️⃣ Insert the <span class="clickable" onclick="openModal('InsoleImageModal')">insole</span> which contains the <span class="clickable" onclick="openModal('HardwareImageModal')">hardware assembly</span> into your shoe.<br>
+          3️⃣ Wear the shoe.<br>
+          4️⃣ Clip the logic unit to the side of your shoe.<br><br>
+        </p>
+      </div>
+
+      <div class="panel">
+        <h3>Learn More</h3>
+        <p>Explore:</p>
+        <button onclick="openModal('hardwareModal')">Hardware Assembly</button>
+        <button onclick="openModal('logicModal')">Logic Unit</button>
+        <button onclick="openModal('udpModal')">Data Communication (UDP)</button>
+      </div>
+
+      <div class="panel">
+        <h3>Pressure Sensor Testing</h3>
+        <p class="infodata">Forefoot Sensor</p>
+        <div id="data-window2"></div>
+        <p class="infodata">Heel Sensor</p>
+        <div id="data-window1"></div>
+        <a href="#" onclick="stopDataAndNavigate('/')">I'm Ready!</a>
+      </div>
+    </div>
+  </div>
+
+  <a href="#" onclick="stopDataAndNavigate('/')">Home</a>
+
+  <div id="hardwareModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('hardwareModal')">&times;</span>
+      <h2>Hardware Assembly</h2>
+      <p>
+        The hardware assembly consists of two Force Sensing Resistors (FSRs) mounted under the heel and forefoot. These sensors vary their resistance inversely with applied pressure, producing analog voltage signals proportional to foot force.  
+        <br><br>
+        The FSRs connect to an Analog-to-Digital Converter (ADC) interface that digitizes the signals for processing. The system uses the Serial Peripheral Interface (SPI) bus to communicate with ADCs that read heel and forefoot pressure sensor data, performing synchronous serial data transfers.  
+        <br><br>
+        The hardware assembly also contains an IMU (inertial measurement unit). An IMU is used to measure position. Specifically, the SonicSole takes advantage of the IMU's accelerometer. The system uses UART (Universal Asynchronous Receiver/Transmitter) communication to receive continuous data from the IMU, transmitting readings to the Raspberry Pi through a serial interface.
+        <br><br>
+        The hardware assembly is embedded within the insole, which was designed in Solidworks (a CAD (computer-aided design) software). and 3D printed using a flexible filament, TPU (Thermoplastic Polyurethane).
+      </p>
+    </div>
+  </div>
+
+  <div id="logicModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('logicModal')">&times;</span>
+      <h2>Logic Unit</h2>
+      <p>
+        The logic unit, housed in a 3D printed case, is the control center of the system. It contains a Raspberry Pi and a HAT (hardware attached on top) accessory board for interfacing with the sensors.  
+        <br><br>
+        The Pi runs a script that continuously reads values from the sensors and packages the data into UDP (User Datagram Protocol) packets for transmission.  
+        <br><br>
+        Power is supplied by a rechargeable 3.7V LiPo (Lithium Polymer) battery. The device also includes an audio amplifier and miniature speaker.  
+      </p>
+      <!-- <img src="{{ url_for('static', filename='logicBoard.png') }}" alt="Logic Unit"> -->
+    </div>
+  </div>
+
+  <div id="logicImageModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('logicImageModal')">&times;</span>
+      <h2>Logic Unit</h2>
+      <img src="{{ url_for('static', filename='logicBoard.png') }}" alt="Logic Unit">
+    </div>
+  </div>
+
+  <div id="HardwareImageModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('HardwareImageModal')">&times;</span>
+      <h2>Hardware Assembly</h2>
+      <img src="{{ url_for('static', filename='Hardware.png') }}" alt="Hardware Assembly">
+    </div>
+  </div>
+
+  <div id="InsoleImageModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('InsoleImageModal')">&times;</span>
+      <h2>Custom 3D Printed (TPU) Inole</h2>
+      <img src="{{ url_for('static', filename='insole.png') }}" alt="Custom Insole">
+    </div>
+  </div>
+
+  <div id="udpModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('udpModal')">&times;</span>
+      <h2>Data Communication (UDP)</h2>
+      <p>
+        The system transmits sensor data using UDP (User Datagram Protocol), a connectionless communication method ideal for real-time applications.  
+        <br><br>
+        Each packet contains the sensor readings encoded as bytes and sent over the local network to the host (also the Raspberry Pi) running the Flask web interface.  
+        <br><br>
+        On the receiving end, the Flask server decodes these packets, uses the data for various applications.
+      </p>
+      <img src="{{ url_for('static', filename='udp_diagram.png') }}" alt="UDP Diagram">
+    </div>
+  </div>
+
+</body>
+</html>
